@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f0b1ff5a91bcbe29e3e2601c057fc20a79bb6021f183e40d452402e80760ebc0",
-      "source": {
-        "revision": "b2b37d01051a5400ce48606521021512bf5a8ad4",
-        "path": "README.md",
-        "sha256": "9022d454aab043ae6bcab97bde9fe36eb40c7de6d3b3c57e8f4c83d12c95f108",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section 2, page 104, the specific six-dimensional unit-equilateral-triangle question in the paragraph following the area question.",
-        "prior_credit": "Erdős credits Lenz’s construction for the original lower bound. The counterexample uses six scaled coordinate basis vectors. The same inequality also fails for arbitrarily large point sets by choosing a unit chord in one of the Lenz circles."
-      },
       "reading": {
         "en": {
           "statement": "Is it true that, for every positive integer $n$, a set of $3n$ distinct points in six-dimensional Euclidean space determines at most $n^3$ equilateral triangles of side length one?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什的六维单位等边三角形计数上界猜想",
           "value": "这个目标固定单位边长、空间维数和原文提出的数量上界。一个有限点集即可检验并否证该猜想。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "正性前提排除 n 等于零。n 等于一时恰有三点，故最多一个候选三元组。n 等于二时六个缩放标准基向量已给出二十个单位三角形。",
+        "correspondence": {
+          "conclusion": "合格的无序三元素子集数至多为 n 的三次方。冻结目标声明取的是猜想的正向上界，反例证明其否定。",
+          "correspondence": "原刊在极值语境中猜测无法有 n³＋1 个这样的三角形，等价于自然数计数至多 n³。管理字段的双语题面和假设逐字对应冻结稿，Lean 的精确基数与距离逐项对应。",
+          "definitions": "六维实欧氏空间用实坐标在 Fin 6 上的 EuclideanSpace 表示。每个合格对象是一个三元素子集，三个不同顶点对的欧氏距离均恰好为一。",
+          "hypotheses": "自然数 n 严格为正，点集 P 为六维实欧氏空间的有限集且 P.card 恰等于 3 * n。不同点由有限集表示保证。",
+          "reviewer": "site-review-lkOVa2O3TPxxa5N5xaVMfE57QoWwbUVDEiDCu_g47fE",
+          "scope": "对应第 104 页高维三角形段中固定六维与单位边长的具体猜想。Lenz 构造给出原刊的下界背景，其他高维三角形极值问题在这里各有独立范围。",
+          "source_statement": "Erdős 1975 年第 104 页第 2 节先举 Lenz 构造的三次下界，再以“One would suspect”提出恰有三倍点数时的单位等边三角形上界猜想。"
+        },
+        "dependencies": "静态语义依赖 Mathlib 的 EuclideanSpace、欧氏 dist 与 Finset 的 powersetCard、filter 和 card。Lenz 与 Swanepoel 的性质用于数学背景与独立反例说明，目标声明直接量化所有满足精确基数的有限点集。",
+        "domains": "n 属于自然数，P 属于 Finset (EuclideanSpace ℝ (Fin 6))，三角形属于 P 的三元素有限子集，计数为自然数。",
+        "evidence": {
+          "audit_sha256": "b56cd0dccad9a93a8c8bfe3352ce7be0c6aa06088711a46fa2b5fb450641fb40",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2a9b97c0aa95be429695fb6be3734ea540aeab51ca48e90993528cf3723ace66"
+        },
+        "nonvacuity": "对任意正整数 n，可沿第一坐标轴取三倍 n 个不同实点满足基数条件。取六个缩放标准基向量时，基数及正性前提成立且上界被突破。",
+        "preparer": "site-publication-b2b37d01051a5400ce48606521021512bf5a8ad4",
+        "reviewer": "site-review-lkOVa2O3TPxxa5N5xaVMfE57QoWwbUVDEiDCu_g47fE",
+        "source_sha256": "9022d454aab043ae6bcab97bde9fe36eb40c7de6d3b3c57e8f4c83d12c95f108",
+        "target_digest": "f0b1ff5a91bcbe29e3e2601c057fc20a79bb6021f183e40d452402e80760ebc0"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 2, page 104, the specific six-dimensional unit-equilateral-triangle question in the paragraph following the area question.",
+        "path": "README.md",
+        "prior_credit": "Erdős credits Lenz’s construction for the original lower bound. The counterexample uses six scaled coordinate basis vectors. The same inequality also fails for arbitrarily large point sets by choosing a unit chord in one of the Lenz circles.",
+        "revision": "b2b37d01051a5400ce48606521021512bf5a8ad4",
+        "sha256": "9022d454aab043ae6bcab97bde9fe36eb40c7de6d3b3c57e8f4c83d12c95f108"
+      },
+      "state": "ready",
+      "target_digest": "f0b1ff5a91bcbe29e3e2601c057fc20a79bb6021f183e40d452402e80760ebc0"
     }
   }
 }
