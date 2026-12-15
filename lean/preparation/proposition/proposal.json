@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "in six-dimensional Euclidean space",
+      "id": "ambient-space",
+      "lean_fragment": "abbrev ErdosUnitTriangleSpace := EuclideanSpace ℝ (Fin 6)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive integer $n$, a set of $3n$ distinct points",
+      "id": "point-set-quantifiers",
+      "lean_fragment": "∀ (n : ℕ) (P : Finset ErdosUnitTriangleSpace), 0 < n → P.card = 3 * n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A triangle is an unordered three-element subset of the point set.",
+      "id": "unordered-triples",
+      "lean_fragment": "(P.powersetCard 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All three pairwise Euclidean distances must be exactly $1$.",
+      "id": "unit-distance",
+      "lean_fragment": "fun T => ∀ a ∈ T, ∀ b ∈ T, a ≠ b → dist a b = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "determines at most $n^3$ equilateral triangles of side length one?",
+      "id": "cubic-upper-bound",
+      "lean_fragment": "erdosUnitTriangleCount P ≤ n ^ 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b2b37d01051a5400ce48606521021512bf5a8ad4",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the original upper-bound conjecture for an exact point count. Six suitably scaled coordinate basis vectors form twenty unit equilateral triangles, which exceeds the proposed bound of eight.",
+      "credit": "Paul Erdős posed the conjecture in 1975 and credited Lenz for the construction behind the lower bound. Erdős and George Purdy asked the broader counting question in 1971. Swanepoel documented the cross-circle unit distances.",
+      "motivation": "Choosing one point from each of three circles in mutually orthogonal planes gives many unit equilateral triangles. Erdős asked whether the count obtained this way with the same number of points on each circle is an upper bound over all six-dimensional point sets of that size.",
+      "statement": "Is it true that, for every positive integer $n$, a set of $3n$ distinct points in six-dimensional Euclidean space determines at most $n^3$ equilateral triangles of side length one?",
+      "title": "Erdős’s conjectured bound on unit equilateral triangles in six dimensions"
+    },
+    "zh": {
+      "contribution": "这个目标用恰定的点数形式化原刊的上界猜想。将六个标准基向量按同一比例缩放后，所得六点形成二十个单位等边三角形，超过猜想给出的八个。",
+      "credit": "保罗·埃尔德什于一九七五年提出这项猜想，并将下界构造归功于伦茨。埃尔德什与乔治·珀迪于一九七一年提出更一般的计数问题。斯瓦内普尔记载了正交圆之间的单位距离性质。",
+      "motivation": "从三个两两正交的平面内的圆各取一个点，可以构成单位等边三角形。埃尔德什问每个圆放相同数量的点时，这种选法得到的三角形数能否作为同规模六维点集的统一上界。",
+      "statement": "对每个正整数 $n$，六维欧氏空间中任意 $3n$ 个不同点所确定的边长为一的等边三角形是否至多有 $n^3$ 个？",
+      "title": "埃尔德什的六维单位等边三角形计数上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-090041-3E10-ErdosSixDimensionalUnitEquilateralTriangleBound",
+  "review_scope": {
+    "boundary_cases": "正性前提排除 n 等于零。n 等于一时恰有三点，故最多一个候选三元组。n 等于二时六个缩放标准基向量已给出二十个单位三角形。",
+    "correspondence": {
+      "conclusion": "合格的无序三元素子集数至多为 n 的三次方。冻结目标声明取的是猜想的正向上界，反例证明其否定。",
+      "correspondence": "原刊在极值语境中猜测无法有 n³＋1 个这样的三角形，等价于自然数计数至多 n³。管理字段的双语题面和假设逐字对应冻结稿，Lean 的精确基数与距离逐项对应。",
+      "definitions": "六维实欧氏空间用实坐标在 Fin 6 上的 EuclideanSpace 表示。每个合格对象是一个三元素子集，三个不同顶点对的欧氏距离均恰好为一。",
+      "hypotheses": "自然数 n 严格为正，点集 P 为六维实欧氏空间的有限集且 P.card 恰等于 3 * n。不同点由有限集表示保证。",
+      "reviewer": "site-review-lkOVa2O3TPxxa5N5xaVMfE57QoWwbUVDEiDCu_g47fE",
+      "scope": "对应第 104 页高维三角形段中固定六维与单位边长的具体猜想。Lenz 构造给出原刊的下界背景，其他高维三角形极值问题在这里各有独立范围。",
+      "source_statement": "Erdős 1975 年第 104 页第 2 节先举 Lenz 构造的三次下界，再以“One would suspect”提出恰有三倍点数时的单位等边三角形上界猜想。"
+    },
+    "dependencies": "静态语义依赖 Mathlib 的 EuclideanSpace、欧氏 dist 与 Finset 的 powersetCard、filter 和 card。Lenz 与 Swanepoel 的性质用于数学背景与独立反例说明，目标声明直接量化所有满足精确基数的有限点集。",
+    "domains": "n 属于自然数，P 属于 Finset (EuclideanSpace ℝ (Fin 6))，三角形属于 P 的三元素有限子集，计数为自然数。",
+    "nonvacuity": "对任意正整数 n，可沿第一坐标轴取三倍 n 个不同实点满足基数条件。取六个缩放标准基向量时，基数及正性前提成立且上界被突破。",
+    "preparer": "site-publication-b2b37d01051a5400ce48606521021512bf5a8ad4",
+    "reviewer": "site-review-lkOVa2O3TPxxa5N5xaVMfE57QoWwbUVDEiDCu_g47fE",
+    "source_sha256": "9022d454aab043ae6bcab97bde9fe36eb40c7de6d3b3c57e8f4c83d12c95f108",
+    "target_digest": "f0b1ff5a91bcbe29e3e2601c057fc20a79bb6021f183e40d452402e80760ebc0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 2, page 104, the specific six-dimensional unit-equilateral-triangle question in the paragraph following the area question.",
+    "path": "README.md",
+    "prior_credit": "Erdős credits Lenz’s construction for the original lower bound. The counterexample uses six scaled coordinate basis vectors. The same inequality also fails for arbitrarily large point sets by choosing a unit chord in one of the Lenz circles.",
+    "revision": "b2b37d01051a5400ce48606521021512bf5a8ad4",
+    "sha256": "9022d454aab043ae6bcab97bde9fe36eb40c7de6d3b3c57e8f4c83d12c95f108"
+  },
+  "source_digest": "9022d454aab043ae6bcab97bde9fe36eb40c7de6d3b3c57e8f4c83d12c95f108",
+  "sources": {
+    "README.md": {
+      "sha256": "9022d454aab043ae6bcab97bde9fe36eb40c7de6d3b3c57e8f4c83d12c95f108"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Data.Finset.Powerset\n\nabbrev ErdosUnitTriangleSpace := EuclideanSpace ℝ (Fin 6)\n\n/-- Count each three-element subset whose three sides all have length one. -/\nnoncomputable def erdosUnitTriangleCount (P : Finset ErdosUnitTriangleSpace) : ℕ := by\n  classical\n  exact ((P.powersetCard 3).filter\n    (fun T => ∀ a ∈ T, ∀ b ∈ T, a ≠ b → dist a b = 1)).card\n\n/-- The six-dimensional unit-triangle bound proposed by Erdős in 1975. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (P : Finset ErdosUnitTriangleSpace), 0 < n → P.card = 3 * n →\n    erdosUnitTriangleCount P ≤ n ^ 3\n",
+    "state": "preparing",
+    "target_digest": "f0b1ff5a91bcbe29e3e2601c057fc20a79bb6021f183e40d452402e80760ebc0"
+  },
+  "target_id": "proposition"
+}

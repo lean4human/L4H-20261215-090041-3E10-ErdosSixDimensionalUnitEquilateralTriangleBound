@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "点集可以落在真仿射子空间内，原文的环境维数条件并未要求仿射张成六维。",
+      "clause": "ambient-space",
+      "conclusion": "三次上界约束的单位三角形全部由同一个六维欧氏空间中的顶点组成。",
+      "definitions": "Fin 6 索引六个实坐标，EuclideanSpace 赋予这些坐标通常的欧氏距离。",
+      "dependencies": "Mathlib 的 PiL2 导入提供这里使用的带欧氏距离的实坐标空间。",
+      "hypotheses": "P 的元素类型已经规定为六维实欧氏空间，基数恰为三倍的条件另由目标声明给出。",
+      "nonvacuity": "该空间包含六个不同的坐标基向量，统一缩放后仍能作为一个六点有限集。",
+      "quantifiers": "对正整数 n 及该空间中的所有有限点集量化，空间维数固定为六。",
+      "scope_and_credit": "固定六维来自 Erdős 在第 104 页的一项具体猜想，Lenz 方法给出构造背景。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 等于零被正性排除。n 等于一与二对应的确切点数分别为三个和六个。",
+      "clause": "point-set-quantifiers",
+      "conclusion": "对每个满足这两个前提的点集都要求三角形计数至多为该 n 的三次方。",
+      "definitions": "Finset 表示没有重复点的有限集合，P.card 是其元素数，3 * n 是自然数乘法。",
+      "dependencies": "全称命题由自然数正性、自然数乘法与有限集基数表达，反例可直接以一组点集实例化。",
+      "hypotheses": "必须同时满足零小于 n 和点数等于三倍 n，换成点数上界会改动原文陈述条件。",
+      "nonvacuity": "沿第一坐标轴用整数坐标可造任意所需数量的不同点，因此每个正整数都有可用实例。",
+      "quantifiers": "先对每个自然数及每个有限点集作全称量化，再以严格正性与精确基数约束该实例。",
+      "scope_and_credit": "原刊先说 Lenz 可以构造相应点数，再提出同点数下的普遍上界，来源署名为 Erdős。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恰有三个点时只有一个候选子集，六点时恰有二十个候选子集。",
+      "clause": "unordered-triples",
+      "conclusion": "筛选后取有限集合的基数，同一组三点的各种排列只贡献一个三角形。",
+      "definitions": "powersetCard 3 指定每个候选恰含三个不同元素，随后按单位距离谓词筛选。",
+      "dependencies": "Mathlib 的 Finset.powersetCard 确定候选集合，filter 与 card 确定计数。",
+      "hypotheses": "三点均属于 P 且数目恰为三，三个点的位置及标号顺序无需另设条件。",
+      "nonvacuity": "六点反例的全部二十个候选都可通过单位距离筛选，所以每个候选都实际计入。",
+      "quantifiers": "对给定 P，候选对象遍历 P 的所有三元素子集，每个子集只有一个计数机会。",
+      "scope_and_credit": "第 104 页按由顶点确定的三角形计数，冻结稿的无序子集定义明确了这一惯例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "重复顶点不会进入三元素候选，任何一条边长偏离一都会排除整个候选。",
+      "clause": "unit-distance",
+      "conclusion": "一个候选通过筛选恰当且仅当三条边都具有单位长度，此时三点自动形成非退化等边三角形。",
+      "definitions": "dist 为实欧氏距离。不同顶点间的有序检查对应三条无序边，距离对称保证端点顺序不影响条件。",
+      "dependencies": "同一空间的 dist 及其对称性给出无序边的语义。坐标反例另用正交基长度计算。",
+      "hypotheses": "两个待检顶点均属于同一个候选子集且互异，允许自配对只会使其前提为假。",
+      "nonvacuity": "不同缩放基向量的距离平方为两个二分之一之和，故反例的每条边都通过检查。",
+      "quantifiers": "对三元素子集中的任意两个顶点检查距离，a 与 b 不同时必须等于一。",
+      "scope_and_credit": "单位边长对应 Erdős 的“of size 1”。Swanepoel 第 1.1 节提供扩展示例的跨圆距离性质。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 等于一时上界由只有一个候选保证。n 等于二已经否证全称式，每个更大的 n 也有圆构造反例。",
+      "clause": "cubic-upper-bound",
+      "conclusion": "计数至多 n³ 等价于达不到 n³＋1。取 n 等于二时二十严格大于八，故完整正向目标为假。",
+      "definitions": "erdosUnitTriangleCount 是筛选后的无序三元素子集基数，n ^ 3 是自然数的三次方。",
+      "dependencies": "六点否证依赖欧氏距离平方计算及六选三为二十，扩展计数额外使用三个正交坐标圆的距离性质。",
+      "hypotheses": "反例必须用一个正整数及恰好三倍该整数的不同点，并在固定的六维欧氏空间内计算单位边长。",
+      "nonvacuity": "在一个坐标平面内预置直角点对并各圆放 n 点，跨三个圆的三元组与该点对延伸出的三元组互不相交。",
+      "quantifiers": "上界比较置于 n 和 P 的全称范围及两个前提之后。否定时一个合格实例即足够。",
+      "scope_and_credit": "Erdős 提出上界并记 Lenz 下界。二十个三角形及扩展计数来自书面推导，后者使用 Swanepoel 所记的圆性质。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2a9b97c0aa95be429695fb6be3734ea540aeab51ca48e90993528cf3723ace66",
+  "repository": "lean4human/L4H-20261215-090041-3E10-ErdosSixDimensionalUnitEquilateralTriangleBound",
+  "reviewer_operation": "site-review-lkOVa2O3TPxxa5N5xaVMfE57QoWwbUVDEiDCu_g47fE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős 1975 年第 104 页第 2 节明确把三倍点数、六维空间、单位等边三角形和拟议的三次上界放在同一个具体问题中。整数计数排除至少 n³＋1 等价于至多 n³。中英题面与 Lean 共同覆盖全部正整数及所有满足精确基数的点集，并固定无序三元素子集和三条单位边。Lenz 构造支持可达下界，六个缩放标准基向量的书面推导则给出完整否证。1971 年论文给一般问题背景，Swanepoel 第 1.1 节给跨圆单位距离性质。本次结论是冻结题面与原刊猜想的对应审核。",
+  "source_digest": "9022d454aab043ae6bcab97bde9fe36eb40c7de6d3b3c57e8f4c83d12c95f108",
+  "target_id": "proposition"
+}
